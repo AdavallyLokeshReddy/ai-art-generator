@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Art Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 AI Art Generator</h1>
+            <p class="subtitle">Create stunning AI artwork from text prompts</p>
+        </header>
+
+        <div class="content">
+            <div class="generator-section">
+                <form id="generatorForm" class="form-container">
+                    <div class="form-group">
+                        <label for="prompt">Prompt</label>
+                        <textarea 
+                            id="prompt" 
+                            placeholder="Describe the image you want to create..." 
+                            required
+                            rows="3"
+                        ></textarea>
+                        <span class="char-count"><span id="charCount">0</span>/500</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="negativePrompt">Negative Prompt (Optional)</label>
+                        <textarea 
+                            id="negativePrompt" 
+                            placeholder="Things to avoid in the image..." 
+                            rows="2"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="steps">Steps: <span id="stepsValue">50</span></label>
+                            <input 
+                                type="range" 
+                                id="steps" 
+                                min="20" 
+                                max="100" 
+                                value="50"
+                                class="slider"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="guidance">Guidance Scale: <span id="guidanceValue">7.5</span></label>
+                            <input 
+                                type="range" 
+                                id="guidance" 
+                                min="1" 
+                                max="20" 
+                                step="0.5" 
+                                value="7.5"
+                                class="slider"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="width">Width: <span id="widthValue">512</span>px</label>
+                            <input 
+                                type="range" 
+                                id="width" 
+                                min="256" 
+                                max="768" 
+                                step="64" 
+                                value="512"
+                                class="slider"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height: <span id="heightValue">512</span>px</label>
+                            <input 
+                                type="range" 
+                                id="height" 
+                                min="256" 
+                                max="768" 
+                                step="64" 
+                                value="512"
+                                class="slider"
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" id="generateBtn" class="btn btn-primary">
+                        <span id="btnText">Generate Image</span>
+                        <span id="btnLoader" class="loader hidden"></span>
+                    </button>
+                </form>
+
+                <div id="resultContainer" class="result-container hidden">
+                    <div class="result-content">
+                        <h2>Generated Image</h2>
+                        <img id="generatedImage" src="" alt="Generated artwork">
+                        <div class="result-info">
+                            <p><strong>Prompt:</strong> <span id="resultPrompt"></span></p>
+                            <button type="button" class="btn btn-secondary" onclick="downloadImage()">
+                                ⬇️ Download Image
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="newGeneration()">
+                                🔄 New Generation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="errorContainer" class="error-container hidden">
+                    <div class="error-content">
+                        <h3>Error</h3>
+                        <p id="errorMessage"></p>
+                        <button type="button" class="btn btn-secondary" onclick="closeError()">Close</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-section">
+                <h2>Gallery</h2>
+                <div id="galleryContainer" class="gallery-grid">
+                    <p class="gallery-empty">No images generated yet. Create your first artwork!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
